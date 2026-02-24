@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NatureShield - {% block title %}Wildlife Protection{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="nav-logo">NatureShield</a>
+            <div class="nav-links">
+                {% if user.is_authenticated %}
+                    <span class="nav-welcome">Welcome, {{ user.username }}</span>
+                    <a href="{% url 'home' %}" class="nav-link">Home</a>
+                    <a href="{% url 'animal_list' %}" class="nav-link">Reported Animals</a>
+                    <a href="{% url 'report_animal' %}" class="btn btn-primary">Report Animal</a>
+                    <form action="{% url 'logout' %}" method="post" class="nav-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'home' %}" class="nav-link">Home</a>
+                    <a href="{% url 'animal_list' %}" class="nav-link">Reported Animals</a>
+                    <a href="{% url 'login' %}" class="nav-link">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 NatureShield. Wildlife Protection and Reporting Platform.</p>
+    </footer>
+</body>
+</html>

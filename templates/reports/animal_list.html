@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Reported Animals{% endblock %}
+
+{% block content %}
+<div class="listing-container">
+    <div class="listing-header">
+        <h2>Reported Animal Sightings</h2>
+        <p>Explore recent wildlife observations from our community.</p>
+        {% if user.is_authenticated %}
+        <a href="{% url 'report_animal' %}" class="btn btn-primary">Report a Sighting</a>
+        {% endif %}
+    </div>
+
+    {% if reports %}
+    <div class="animal-grid">
+        {% for report in reports %}
+        <div class="animal-card">
+            <div class="card-header">
+                <h3>{{ report.animal_name }}</h3>
+                <span class="badge">{{ report.species_type }}</span>
+            </div>
+            <div class="card-body">
+                <p class="location"><strong>📍 Location:</strong> {{ report.location }}</p>
+                <p class="date"><strong>📅 Date Seen:</strong> {{ report.date_seen|date:"F j, Y" }}</p>
+                <p class="description">{{ report.description|truncatewords:20 }}</p>
+            </div>
+            <div class="card-footer">
+                <span class="reporter">Reported by: {{ report.reporter.username }}</span>
+                <span class="timestamp">{{ report.created_at|timesince }} ago</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">🦋</div>
+        <h3>No Reports Yet</h3>
+        <p>Be the first to report an animal sighting in your area.</p>
+        {% if user.is_authenticated %}
+        <a href="{% url 'report_animal' %}" class="btn btn-primary">Report Sighting</a>
+        {% else %}
+        <a href="{% url 'login' %}" class="btn btn-outline">Log in to Report</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

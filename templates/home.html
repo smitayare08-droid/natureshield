@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Protect Our Wildlife</h1>
+        <p>NatureShield helps you report and track animal sightings to aid in wildlife conservation efforts. Let's work
+            together to build a safer environment for our endangered species.</p>
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+            <a href="{% url 'report_animal' %}" class="btn btn-primary btn-large">Report Animal Sighting</a>
+            <a href="{% url 'animal_list' %}" class="btn btn-outline btn-large">View Reports</a>
+            {% else %}
+            <a href="{% url 'register' %}" class="btn btn-primary btn-large">Join Us Today</a>
+            <a href="{% url 'login' %}" class="btn btn-outline btn-large">Log In</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <div class="feature-icon">🔍</div>
+        <h3>Spot Animals</h3>
+        <p>Notice an animal in an unusual location or in danger? Your observation matters.</p>
+    </div>
+    <div class="feature">
+        <div class="feature-icon">📝</div>
+        <h3>Report Sightings</h3>
+        <p>Easily log information about your sightings, including species, location, and condition.</p>
+    </div>
+    <div class="feature">
+        <div class="feature-icon">🛡️</div>
+        <h3>Protect Nature</h3>
+        <p>Conservationists use this data to track and protect vulnerable wildlife populations.</p>
+    </div>
+</section>
+{% endblock %}
